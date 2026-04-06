@@ -1,0 +1,328 @@
+:root {
+    --bg-color: #0f1115;
+    --panel-bg: rgba(26, 30, 41, 0.7);
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --primary-color: #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.5);
+    --accent-color: #ec4899;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --exp-gradient: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+    --radius-color: rgba(236, 72, 153, 0.4);
+    
+    font-family: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0f1115;
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: 
+        linear-gradient(rgba(15, 17, 21, 0.4), rgba(15, 17, 21, 0.8)),
+        url('../images/bg_forest.png');
+    background-size: cover;
+    background-position: center;
+}
+
+#app {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    height: 100vh;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+#player-panel {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-glass {
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.character-display {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.character-avatar {
+    width: 160px;
+    height: 160px;
+    background: transparent;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+    /* subtle shadow to separate from background */
+    filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.4));
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.player-stats {
+    flex: 0;
+}
+
+.level-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    background: var(--exp-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+.exp-section {
+    margin-bottom: 2rem;
+}
+
+.exp-bar-container {
+    height: 12px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.exp-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--exp-gradient);
+    border-radius: 6px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.exp-text {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-align: right;
+    font-weight: 600;
+}
+
+.stats-details {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.stat-value {
+    color: var(--accent-color);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+}
+
+#game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.game-header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.game-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+#entities-container {
+    flex: 1;
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 0 100px rgba(0,0,0,0.5);
+    cursor: crosshair;
+}
+
+/* =========================================
+   Enemies Styles
+========================================= */
+.enemy {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-color: transparent;
+    background-image: url('../images/normal.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
+    cursor: crosshair;
+    transition: transform 0.1s;
+    user-select: none;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.enemy:hover {
+    transform: translate(-50%, -50%) scale(1.1) !important;
+}
+
+.enemy.dying {
+    animation: fadeOut 0.3s ease-out forwards !important;
+}
+
+@keyframes fadeOut {
+    0% { transform: translate(-50%, -50%) scale(1); filter: brightness(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); filter: brightness(2); opacity: 0; }
+}
+
+/* Tank Enemy */
+.enemy.tank {
+    width: 48px;
+    height: 48px;
+    background-color: transparent;
+    background-image: url('../images/tank.png');
+    background-size: cover;
+    box-shadow: 0 0 20px rgba(100, 116, 139, 0.6);
+    border-radius: 12px;
+    z-index: 2; /* appear slightly above normal */
+}
+
+/* Bonus Enemy */
+.enemy.bonus {
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    background-image: url('../images/bonus.png');
+    background-size: cover;
+    box-shadow: 0 0 25px rgba(251, 191, 36, 0.9);
+    border-radius: 50%;
+    z-index: 3;
+    animation: floatFast 1.5s ease-in-out infinite alternate, popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes floatFast {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(-50%, -60%) scale(1.1); }
+}
+
+/* Damage Animation */
+.enemy.damage-flash {
+    animation: damageFlash 0.3s ease-out forwards;
+}
+
+@keyframes damageFlash {
+    0% { filter: brightness(3) drop-shadow(0 0 10px white); transform: translate(-50%, -50%) scale(0.85); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+    100% { filter: brightness(1) drop-shadow(0 0 0 transparent); transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Click Ripple Effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, rgba(236, 72, 153, 0) 70%);
+    border: 2px solid var(--accent-color);
+    pointer-events: none;
+    animation: rippleAnim 0.4s ease-out forwards;
+    z-index: 5;
+}
+
+@keyframes rippleAnim {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* Floating Text for EXP */
+.floating-text {
+    position: absolute;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    pointer-events: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    animation: floatUp 0.8s ease-out forwards;
+    z-index: 20;
+}
+
+@keyframes floatUp {
+    0% { transform: translate(-50%, -50%); opacity: 1; }
+    100% { transform: translate(-50%, -150%); opacity: 0; }
+}
+
+/* Level Up Effect overlay */
+.level-up-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--exp-gradient);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    mix-blend-mode: overlay;
+    transition: opacity 0.5s;
+}
+.level-up-overlay.active {
+    animation: flash 0.8s ease-out;
+}
+@keyframes flash {
+    0% { opacity: 0; }
+    20% { opacity: 0.5; }
+    100% { opacity: 0; }
+}
